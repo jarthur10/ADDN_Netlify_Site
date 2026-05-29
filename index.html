@@ -8,6 +8,32 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
+   /* ── SKIP LINK ── */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: #fff;
+      color: #000;
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: 1rem;
+      z-index: 9999;
+      border-radius: 0 0 8px 0;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 0;
+    }
+
+    /* ── FOCUS STYLES ── */
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+
     body {
       font-family: 'Outfit', 'Segoe UI', Arial, sans-serif;
       color: #1a1a2e;
@@ -300,15 +326,16 @@
   </style>
 </head>
 <body>
-
+<a href="#main-content" class="skip-link">Skip to main content</a>
 <!-- ══ NAV ══ -->
-<nav>
+<nav  aria-label="Main navigation">
   <div class="container nav-inner">
-    <a class="nav-logo" href="#hero">
-      <img src="Sec_White.png">
-      
+    <a class="nav-logo" href="#hero" aria-label="African Disability Data Network — go to top">
+      <img src="Sec_White.png " alt="ADDN logo" />
     </a>
-    <ul class="nav-links">
+
+    <button class="nav-toggle" aria-controls="nav-links" aria-expanded="false" aria-label="Open navigation menu">&#9776;</button>
+    <ul class="nav-links" id="nav-links" role="list">
       <li><a href="#problem">The Problem</a></li>
       <li><a href="#what">About</a></li>
       <li><a href="#who">Who It's For</a></li>
@@ -320,7 +347,7 @@
 </nav>
 
 <!-- ══ HERO ══ -->
-<section id="hero">
+<section id="hero" aria-label="Hero: ADDN Launch">
   <div class="hero-bg-fallback"></div>
   <div class="hero-pattern"></div>
   <div class="hero-overlay"></div>
@@ -331,6 +358,7 @@
 
       
       <div class="hero-eyebrow">
+          <span class="dot" aria-hidden="true"></span>
           Building the data infrastructure for disability-inclusive AI
       </div>
       <h1>
@@ -377,15 +405,15 @@
       <div>
         <div class="stats-row">
           <div class="stat-block">
-            <div class="stat">15%</div>
+            <div class="stat"  aria-hidden="true">15%</div>
             <p>of the world's population lives with disability, yet PWDs remain largely invisible in AI training data</p>
           </div>
           <div class="stat-block">
-            <div class="stat">80%</div>
+            <div class="stat"  aria-hidden="true">80%</div>
             <p>of PWDs globally live in low- and middle-income countries, including across Africa</p>
           </div>
           <div class="stat-block" style="grid-column:span 2">
-            <div class="stat" style="font-size:1.8rem">"Disability data desert"</div>
+            <div class="stat" style="font-size:1.8rem"  aria-hidden="true">"Disability data desert"</div>
             <p>Promising AI initiatives in sign language, speech, mental health, and accessibility exist but remain fragmented and hard to discover</p>
           </div>
         </div>
@@ -502,23 +530,23 @@
 <!-- ══ SPONSORS & PARTNERS IMAGE ══ -->
 <section id="sponsors">
   <div class="container">
-    <div class="tag" style="background:rgba(220,144,30,0.15);color:var(--gold);">Sponsors &amp; Partners</div>
+    <div class="tag" style="background:rgba(220,144,30,0.15);color:var(--gold);">Funders &amp; Partners</div>
     <h2 style="color:#fff;">The ecosystem behind ADDN</h2>
     <p class="sub">Built through collaboration across research, innovation, funding, and disability inclusion</p>
 
     <div class="sponsors-row">
       <!-- Left: Funders -->
       <div class="sponsors-col">
-        <div class="sponsors-label">Funders &amp; Supporters</div>
+        <div class="sponsors-label">Funders</div>
         <div class="sponsors-card">
-          <img src="Asset 179.png" alt="AI4D Africa, Foreign Commonwealth & Development Office, IDRC-CRDI Canada, Universidade de Cabo Verde" />
+          <img src="Asset 179.png" alt="Funders: AI4D Africa, Foreign Commonwealth & Development Office, IDRC-CRDI Canada" />
         </div>
       </div>
       <!-- Right: Founding Partners -->
       <div class="sponsors-col">
         <div class="sponsors-label">Founding Partners</div>
         <div class="sponsors-card">
-          <img src="Asset 15.png" alt="Maseno University, MCAAI, Next Step Foundation, Assistive Technologies for Disability Trust" />
+          <img src="Asset 15.png" alt="Founding Partners: RAIL, KNUST, MCAAI, Next Step Foundation, Assistive Technologies for Disability Trust" />
         </div>
       </div>
     </div>
@@ -536,5 +564,37 @@
   </div>
 </footer>
 
+<script>
+  // Accessible mobile navigation toggle
+  const toggle = document.querySelector('.nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+
+  if (toggle && navLinks) {
+    toggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', isOpen);
+      toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    });
+
+    // Close nav when a link is clicked (on mobile)
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation menu');
+      });
+    });
+
+    // Close nav on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        navLinks.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open navigation menu');
+        toggle.focus();
+      }
+    });
+  }
+</script>
 </body>
 </html>
